@@ -10,9 +10,9 @@ import workshop1 from '../assets/achievements/workshop-1.jpg';
 import workshop2 from '../assets/achievements/workshop-2.png';
 import event1 from '../assets/achievements/event-1.jpg';
 import event2 from '../assets/achievements/event-2.jpg';
-import training from '../assets/achievements/Training-1.png';
-import challenge1 from '../assets/achievements/Challenge-1.png';
-import challenge2 from '../assets/achievements/Challenge-2.png';
+import training from '../assets/achievements/training-1.png';
+import challenge1 from '../assets/achievements/challenge-1.png';
+import challenge2 from '../assets/achievements/challenge-2.png';
 
 const Achievements = () => {
   const [selectedImage, setSelectedImage] = useState(null);
