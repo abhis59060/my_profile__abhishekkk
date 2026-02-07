@@ -1,16 +1,18 @@
-/* CSS Variables */
-
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
 :root {
-    --navy: #0a192f;
-    --light-navy: #112240;
-    --lightest-navy: #233554;
-    --slate: #8892b0;
+    --navy: #0a0a0f;
+    --light-navy: #0f1419;
+    --lightest-navy: #1a1f2e;
+    --slate: #8b92b9;
     --light-slate: #a8b2d1;
     --white: #e6f1ff;
-    --green: #64ffda;
-    --green-tint: rgba(100, 255, 218, 0.1);
-    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    --font-mono: 'Fira Code', 'Courier New', monospace;
+    --green: #00ff41;
+    --green-dim: #00cc33;
+    --green-tint: rgba(0, 255, 65, 0.1);
+    --red: #ff0040;
+    --cyan: #00ffff;
+    --font-mono: 'Fira Code', 'Share Tech Mono', monospace;
+    --font-hacker: 'Share Tech Mono', monospace;
 }
 
 * {
@@ -28,14 +30,297 @@ body {
     margin: 0;
     background-color: var(--navy);
     color: var(--slate);
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
     line-height: 1.6;
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
 }
 
 #root {
     min-height: 100vh;
     background-color: var(--navy);
+}
+
+
+/* Selection Hacker Style */
+
+::selection {
+    background: var(--green);
+    color: var(--navy);
+}
+
+
+/* Scrollbar Hacker Style */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--navy);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--green-dim);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--green);
+}
+
+
+/* Scanline Effect */
+
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient( to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.1));
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.3;
+}
+
+
+/* CRT Flicker */
+
+@keyframes flicker {
+    0% {
+        opacity: 0.97;
+    }
+    5% {
+        opacity: 0.95;
+    }
+    10% {
+        opacity: 0.9;
+    }
+    15% {
+        opacity: 0.95;
+    }
+    20% {
+        opacity: 0.99;
+    }
+    25% {
+        opacity: 0.95;
+    }
+    30% {
+        opacity: 0.9;
+    }
+    35% {
+        opacity: 0.96;
+    }
+    40% {
+        opacity: 0.98;
+    }
+    45% {
+        opacity: 0.95;
+    }
+    50% {
+        opacity: 0.99;
+    }
+    55% {
+        opacity: 0.93;
+    }
+    60% {
+        opacity: 0.9;
+    }
+    65% {
+        opacity: 0.96;
+    }
+    70% {
+        opacity: 1;
+    }
+    75% {
+        opacity: 0.97;
+    }
+    80% {
+        opacity: 0.95;
+    }
+    85% {
+        opacity: 0.92;
+    }
+    90% {
+        opacity: 0.96;
+    }
+    95% {
+        opacity: 0.99;
+    }
+    100% {
+        opacity: 0.94;
+    }
+}
+
+.crt-flicker {
+    animation: flicker 0.15s infinite;
+    pointer-events: none;
+}
+
+
+/* Matrix Rain Canvas */
+
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+
+/* Glitch Effect */
+
+@keyframes glitch {
+    0% {
+        transform: translate(0);
+    }
+    20% {
+        transform: translate(-2px, 2px);
+    }
+    40% {
+        transform: translate(-2px, -2px);
+    }
+    60% {
+        transform: translate(2px, 2px);
+    }
+    80% {
+        transform: translate(2px, -2px);
+    }
+    100% {
+        transform: translate(0);
+    }
+}
+
+.glitch {
+    animation: glitch 0.3s infinite;
+    display: inline-block;
+}
+
+.glitch:hover {
+    animation: glitch 0.1s infinite;
+    color: var(--red);
+    text-shadow: 2px 0 var(--cyan), -2px 0 var(--red);
+}
+
+
+/* Binary Background */
+
+.binary-bg {
+    position: fixed;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--green);
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+    white-space: pre;
+    line-height: 1.2;
+}
+
+
+/* Terminal Cursor */
+
+.terminal-cursor::after {
+    content: '▋';
+    animation: blink 1s infinite;
+    color: var(--green);
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%,
+    50% {
+        opacity: 1;
+    }
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* Hacker Border */
+
+.hacker-border {
+    position: relative;
+}
+
+.hacker-border::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--green), transparent, var(--green));
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.hacker-border:hover::before {
+    opacity: 1;
+    animation: borderRotate 3s linear infinite;
+}
+
+@keyframes borderRotate {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}
+
+
+/* Loading Bar */
+
+@keyframes loading {
+    0% {
+        width: 0;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+.loading-bar {
+    height: 2px;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    animation: loading 2s ease-out forwards;
+}
+
+
+/* Access Granted/Denied */
+
+@keyframes accessGranted {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.access-granted {
+    color: var(--green);
+    font-family: var(--font-hacker);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: accessGranted 0.5s ease-out;
+    text-shadow: 0 0 20px var(--green);
 }

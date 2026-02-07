@@ -10,12 +10,12 @@ const Contact = () => {
           If you have a question or want to discuss potential roles, feel free to reach out.
         </p>
         <div className="contact-links">
-          <a href="mailto:abhishek.tiwary@email.com" className="contact-link">
+          <a href="mailto:abhishektiwary528@gmail.com" className="contact-link">
             <span className="contact-icon">📧</span>
-            abhishek.tiwary@email.com
+            abhishektiwary528@gmail.com
           </a>
           <a 
-            href="https://github.com" 
+            href="https://github.com/abhis59060" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="contact-link"
@@ -24,7 +24,7 @@ const Contact = () => {
             GitHub
           </a>
           <a 
-            href="https://linkedin.com" 
+            href="https://www.linkedin.com/in/abhishektiwary1/" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="contact-link"

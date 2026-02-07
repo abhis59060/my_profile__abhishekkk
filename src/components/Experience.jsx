@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-// Import documents
+// Import internship documents
 import cyartOffer from '../assets/internships/cyart-offer.jpg';
 import asdCertificate from '../assets/internships/asd-certificate.jpg';
 import hacktifyCertificate from '../assets/internships/hacktify-certificate.jpg';
@@ -23,7 +23,8 @@ const Experience = () => {
         type: 'Offer Letter',
         image: cyartOffer,
         label: 'View Offer Letter',
-        icon: '📄'
+        icon: '📄',
+        color: '#00ff41'
       }
     },
     {
@@ -40,7 +41,8 @@ const Experience = () => {
         type: 'Certificate',
         image: asdCertificate,
         label: 'View Certificate',
-        icon: '🏆'
+        icon: '🏆',
+        color: '#ffbd2e'
       }
     },
     {
@@ -57,7 +59,8 @@ const Experience = () => {
         type: 'Certificate',
         image: hacktifyCertificate,
         label: 'View Certificate',
-        icon: '🏆'
+        icon: '🏆',
+        color: '#00ffff'
       }
     }
   ];
@@ -86,14 +89,17 @@ const Experience = () => {
               transition={{ delay: index * 0.1 }}
             >
               <div className="experience-header">
-                <h3 className="experience-role">{exp.role}</h3>
+                <div className="exp-header-top">
+                  <h3 className="experience-role">{exp.role}</h3>
+                  <span className="experience-duration">{exp.duration}</span>
+                </div>
                 <span className="experience-company">{exp.company}</span>
-                <span className="experience-duration">{exp.duration}</span>
               </div>
               
               <ul className="experience-points">
                 {exp.points.map((point, pointIndex) => (
                   <li key={pointIndex} className="experience-point">
+                    <span className="point-bullet">▹</span>
                     {point}
                   </li>
                 ))}
@@ -105,8 +111,12 @@ const Experience = () => {
                   <motion.button
                     className="doc-btn"
                     onClick={() => setSelectedDoc(exp.document)}
-                    whileHover={{ scale: 1.02, y: -2 }}
+                    whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
+                    style={{ 
+                      borderColor: exp.document.color,
+                      color: exp.document.color 
+                    }}
                   >
                     <span className="doc-icon">{exp.document.icon}</span>
                     <span className="doc-text">{exp.document.label}</span>
@@ -119,7 +129,7 @@ const Experience = () => {
         </div>
       </div>
 
-      {/* Document Modal */}
+      {/* Document Modal - FIXED */}
       <AnimatePresence>
         {selectedDoc && (
           <motion.div 
@@ -131,42 +141,63 @@ const Experience = () => {
           >
             <motion.div 
               className="doc-modal-content"
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              initial={{ scale: 0.8, opacity: 0, y: 50 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.8, opacity: 0, y: 50 }}
+              transition={{ 
+                type: "spring",
+                stiffness: 300,
+                damping: 25
+              }}
               onClick={(e) => e.stopPropagation()}
             >
+              {/* Close Button */}
               <button 
                 className="modal-close" 
                 onClick={() => setSelectedDoc(null)}
-                aria-label="Close modal"
+                aria-label="Close document"
               >
-                ×
+                ✕
               </button>
               
-              <div className="doc-header">
-                <h3>{selectedDoc.type}</h3>
-                <p>{selectedDoc.label.replace('View ', '')}</p>
+              {/* Header */}
+              <div 
+                className="doc-header"
+                style={{ borderColor: selectedDoc.color }}
+              >
+                <div className="doc-icon-large">{selectedDoc.icon}</div>
+                <div className="doc-title-wrap">
+                  <h3>{selectedDoc.type}</h3>
+                  <p>{selectedDoc.label}</p>
+                </div>
               </div>
 
-              <div className="doc-image-container">
-                <img 
-                  src={selectedDoc.image} 
-                  alt={selectedDoc.type}
-                  className="doc-full-image"
-                  onError={(e) => {
-                    e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300"%3E%3Crect width="400" height="300" fill="%23112240"/%3E%3Ctext x="50%25" y="50%25" fill="%2364ffda" text-anchor="middle" dy=".3em" font-family="monospace"%3EDocument Not Available%3C/text%3E%3C/svg%3E';
-                  }}
-                />
+              {/* Image Container - FIXED SIZE */}
+              <div className="doc-image-wrapper">
+                <div className="doc-image-container">
+                  <img 
+                    src={selectedDoc.image} 
+                    alt={selectedDoc.label}
+                    className="doc-full-image"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = `data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="600"%3E%3Crect width="800" height="600" fill="%230f1419"/%3E%3Ctext x="50%25" y="50%25" fill="${encodeURIComponent(selectedDoc.color)}" text-anchor="middle" dy=".3em" font-family="monospace" font-size="20"%3E${selectedDoc.type}%3C/text%3E%3Ctext x="50%25" y="55%25" fill="%238b92b9" text-anchor="middle" font-family="monospace" font-size="14"%3EImage not available%3C/text%3E%3C/svg%3E`;
+                    }}
+                  />
+                </div>
               </div>
 
+              {/* Footer */}
               <div className="doc-footer">
                 <button 
                   className="close-doc-btn"
                   onClick={() => setSelectedDoc(null)}
+                  style={{ 
+                    borderColor: selectedDoc.color,
+                    color: selectedDoc.color 
+                  }}
                 >
-                  Close
+                  Close Document
                 </button>
               </div>
             </motion.div>
